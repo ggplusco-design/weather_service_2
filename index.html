@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>오늘 날씨 검색</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="search-panel">
+        <div>
+          <p class="eyebrow">Today Weather</p>
+          <h1>오늘 날씨 검색</h1>
+        </div>
+        <form id="weatherForm" class="search-form">
+          <input id="locationInput" type="text" value="Seoul" placeholder="도시나 지역을 입력하세요" autocomplete="off" />
+          <button type="submit">검색</button>
+        </form>
+      </section>
+
+      <section id="result" class="dashboard" aria-live="polite">
+        <div class="summary">
+          <div>
+            <p id="placeName" class="place">위치를 검색해보세요</p>
+            <p id="weatherLabel" class="weather-label">오늘 시간대별 날씨가 그래프로 표시됩니다.</p>
+          </div>
+          <div class="metric primary">
+            <span id="currentTemp">--</span>
+            <small>현재 기온</small>
+          </div>
+          <div class="metric">
+            <span id="currentHumidity">--</span>
+            <small>습도</small>
+          </div>
+          <div class="metric">
+            <span id="currentWind">--</span>
+            <small>풍속</small>
+          </div>
+        </div>
+
+        <div id="status" class="status">검색 버튼을 누르면 오늘의 기온, 습도, 강수확률을 불러옵니다.</div>
+
+        <div class="chart-toolbar">
+          <button class="mode active" type="button" data-series="temperature">기온</button>
+          <button class="mode" type="button" data-series="humidity">습도</button>
+          <button class="mode" type="button" data-series="precipitation_probability">강수확률</button>
+        </div>
+
+        <div class="chart-wrap">
+          <canvas id="weatherChart" width="980" height="420"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <script src="/script.js"></script>
+  </body>
+</html>
